@@ -8,6 +8,23 @@ phase `0.x`, des ruptures d'API peuvent survenir en *minor* (cf. GOUVERNANCE §6
 
 ## [Non publié]
 
+### Sécurité
+
+- **Porte `cargo-deny` de la CI** (scan quotidien rouge depuis le 2026-12-03) :
+  `pin-project-lite` **0.2.17 → 0.2.19** (0.2.14 à 0.2.18 retirées de
+  crates.io ; 0.2.19 corrige des acceptations de syntaxe qui contournaient
+  les contrôles `Drop` / `PinnedDrop` de la macro), `serde_json`
+  **1.0.154 → 1.0.157** (RUSTSEC-2026-0649, RUSTSEC-2026-0650,
+  RUSTSEC-2026-0659), `serde` / `serde_core` / `serde_derive`
+  **1.0.229 → 1.0.230** (1.0.229 retirée) et `url` **2.5.8 → 2.5.9**
+  (RUSTSEC-2026-0592 : `Url::origin()` déborde la pile sur des URL `blob:`
+  imbriquées ; `form_urlencoded` 1.2.2 → 1.2.3, tiré par `url`). La 0650 est
+  atteignable : `axum` 0.8 active `raw_value`, et l'adapter HTTP parse du
+  JSON non fiable en `Value`. Bornes basses du workspace relevées à
+  `serde_json = "1.0.157"` et `url = "2.5.9"`, héritées par la prochaine
+  publication de `carbonfr-sdk` (la 0.3.0 sur crates.io exige encore
+  `serde_json ^1.0.145`) et de `carbonfr-core`. Aucun changement d'API.
+
 ### Modifié
 
 - **Libellés servis de la bande `low` de l'index** (`GET /v1/intensity/index`,

@@ -76,7 +76,11 @@ tracing-subscriber = { version = "0.3.20", features = ["env-filter", "json"] }
 thiserror = "2.0.18"
 time = "0.3.49"
 serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.145"
+# Plancher de sécurité (1.0.157 : RUSTSEC-2026-0649, 0650 et 0659 — validation
+# de `RawValue` désérialisé depuis une `Map`, débordement de pile au parse
+# d'un `Value`, message d'erreur non-UTF-8 sur une clé `bool`). Hérité par
+# `carbonfr-sdk`. Ne pas redescendre.
+serde_json = "1.0.157"
 # reqwest 0.13 restructure son backend TLS : la feature globale « rustls-tls »
 # disparaît au profit de « rustls » (qui tire `aws-lc-rs`) ou
 # « rustls-no-provider » (qui ne tire AUCUN provider crypto — choisie ici, cf.
@@ -143,8 +147,10 @@ hyper-util = { version = "0.1.20", features = [
 quick-xml = { version = "0.42.0", features = ["serialize"] }
 # Analyse d'URL WHATWG (identique à celle de reqwest) — calcul pur, pas d'IO :
 # utilisé par la validation anti-SSRF des webhooks pour voir exactement l'hôte
-# que le client contactera (ADR-0016).
-url = "2.5"
+# que le client contactera (ADR-0016). Plancher de sécurité (2.5.9 :
+# RUSTSEC-2026-0592, débordement de pile dans `Url::origin()` sur des URL
+# `blob:` imbriquées). Hérité par `carbonfr-core` et `carbonfr-sdk`.
+url = "2.5.9"
 # sqlx 0.9 (I7, plan-iterations.md) : MSRV 1.94.0 (docs.rs/sqlx/0.9.0, page
 # racine) — SUPÉRIEURE à `rust-version` du workspace (1.88.0, ci-dessus). Sans
 # conséquence : ce champ n'engage que les 3 crates publiables (core/eligibility/
